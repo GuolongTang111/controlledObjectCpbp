@@ -1,0 +1,39 @@
+{
+  "dataset_path": "collected_data/transitions_20251020_234814.npz",
+  "epochs": 500,
+  "batch_size": 256,
+  "hidden_dims": [
+    512,
+    512,
+    512,
+    256
+  ],
+  "learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "val_split": 0.2,
+  "loss_weights": {
+    "position": 1.0,
+    "velocity": 1.0
+  },
+  "device": "cuda",
+  "use_executed_only": false,
+  "save_every": 999999999999,
+  "early_stopping_patience": 999999999,
+  "num_parameters": 549314,
+  "best_val_loss": 0.5437769161330329,
+  "final_val_loss": 0.6216071844100952,
+  "training_time_seconds": 39.533071994781494,
+  "network_architecture": {
+    "state_dim": 4,
+    "action_dim": 1,
+    "hidden_dims": [
+      512,
+      512,
+      512,
+      256
+    ],
+    "activation": "relu",
+    "dropout": 0.1,
+    "use_batch_norm": false
+  }
+}

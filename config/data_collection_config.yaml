@@ -1,0 +1,40 @@
+# Data Collection Configuration
+# This file defines parameters for collecting training data
+
+collection:
+  # Number of episodes to collect
+  num_episodes: 5
+
+  # Maximum frames per episode
+  max_frames_per_episode: 100
+
+  # Whether to record all planning transitions (vs just executed ones)
+  # Planning transitions: all N*K particle transitions during C-PBP forward pass
+  # Executed transitions: only the selected action that's actually executed
+  record_planning: true  # Set to false for smaller dataset with only executed transitions
+
+  # Random seed for reproducibility
+  random_seed: 42
+
+  # Save options
+  save_dir: 'collected_data'
+  save_format: 'npz'  # 'npz' or 'hdf5'
+
+# Environment configuration
+environment:
+  simulation_dt: 0.5  # Timestep for simulation
+  use_simulation: true  # Use simulation for planning (vs analytical formula)
+  enable_cache: true  # Cache simulation results for faster collection
+
+# C-PBP controller configuration for data collection
+controller:
+  N: 32  # Number of particles
+  K: 8   # Planning horizon
+  T_eff: 0.5  # Resampling threshold
+  sigma_m: 1  # Mutation noise
+
+# Data quality filtering (optional)
+filtering:
+  enabled: false
+  min_trajectory_length: 15  # Discard episodes shorter than this
+  max_cost: 99999999999999999999  # Discard transitions with cost above this

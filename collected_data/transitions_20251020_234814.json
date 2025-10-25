@@ -1,0 +1,9 @@
+{
+  "num_transitions": 10794,
+  "num_episodes": 5,
+  "state_dim": 4,
+  "action_dim": 1,
+  "success_rate": 0.2,
+  "avg_reward": 96.34468436774864,
+  "timestamp": "2025-10-20 23:48:14"
+}

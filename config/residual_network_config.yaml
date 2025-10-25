@@ -1,0 +1,63 @@
+# Residual MLP Network Configuration (v2.2)
+# Advanced architecture with residual connections for improved training stability
+# Network predicts position (x, y) only; velocities computed analytically
+
+network:
+  # Network type
+  architecture_type: 'residual_mlp'  # 'residual_mlp' or 'standard_mlp'
+
+  # Input/Output dimensions
+  state_dim: 4  # Input: [x, y, vx, vy]
+  action_dim: 1  # Input: [ay] (vertical acceleration)
+  # Output: [x', y'] (position only; vx'=1, vy'=vy+ay computed analytically)
+
+  # Residual MLP Architecture
+  hidden_dim: 512  # Width of hidden layers (128-1024 recommended)
+  num_residual_blocks: 4  # Number of residual blocks (3-6 recommended)
+
+  # Activation function: 'silu', 'gelu', 'relu', 'elu', 'tanh'
+  # Recommended: 'silu' (Swish) or 'gelu' for better performance
+  activation: 'silu'
+
+  # Normalization
+  use_layer_norm: true  # LayerNorm (recommended for residual networks)
+
+  # Regularization
+  dropout: 0.05  # Dropout probability (0.0 = no dropout)
+
+  # Uncertainty Estimation
+  predict_uncertainty: false  # Gaussian head for mean & log-variance
+
+  # Delta-time (Δt) - timestep for physics integration
+  dt: 0.5  # Should match your simulation timestep
+
+  # Weight initialization
+  init_method: 'xavier'  # 'xavier' or 'kaiming'
+
+# Alternative Configurations
+
+# Small Residual Network (faster training, less accurate)
+# hidden_dim: 128
+# num_residual_blocks: 3
+
+# Medium Residual Network (balanced)
+# hidden_dim: 256
+# num_residual_blocks: 4
+
+# Large Residual Network (more accurate, slower training)
+# hidden_dim: 512
+# num_residual_blocks: 5
+
+# Very Large Residual Network (high accuracy, slow training)
+# hidden_dim: 1024
+# num_residual_blocks: 6
+
+# With Uncertainty Estimation (for ensemble-free uncertainty)
+# predict_uncertainty: true
+# This will output both mean and variance for each prediction
+
+# Different Activations
+# activation: 'silu'   # Swish - smooth, good gradients
+# activation: 'gelu'   # Gaussian Error Linear Unit - smooth
+# activation: 'relu'   # Classic ReLU - fast, simple
+# activation: 'elu'    # Exponential Linear Unit - smooth negatives

@@ -1,0 +1,36 @@
+# Neural Network Architecture Configuration (v2.2)
+# This file defines the architecture for the state transition predictor
+# Network predicts position (x, y) only; velocities computed analytically
+
+network:
+  # Input/Output dimensions
+  state_dim: 4  # Input: [x, y, vx, vy]
+  action_dim: 1  # Input: [ay] (vertical acceleration)
+  # Output: [x', y'] (position only; vx'=1, vy'=vy+ay computed analytically)
+
+  # Hidden layer configuration
+  hidden_dims: [512, 512, 512, 256]  # List of hidden layer sizes
+
+  # Activation function: 'relu', 'tanh', 'elu'
+  activation: 'relu'
+
+  # Regularization
+  dropout: 0.01  # Dropout probability (0.0 = no dropout)
+  use_batch_norm: false  # Whether to use batch normalization
+
+  # Weight initialization
+  init_method: 'xavier'  # 'xavier' or 'kaiming'
+
+# Alternative architectures (comment/uncomment to try different sizes)
+
+# Small network (faster, less accurate)
+# hidden_dims: [64, 64]
+
+# Medium network (balanced)
+# hidden_dims: [128, 128, 64]
+
+# Large network (more accurate, slower)
+# hidden_dims: [256, 256, 128, 64]
+
+# Deep network (experimental)
+# hidden_dims: [128, 128, 128, 128, 64]

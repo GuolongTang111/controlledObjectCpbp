@@ -1,0 +1,42 @@
+# Training Configuration
+# This file defines hyperparameters for training the neural network predictor
+
+training:
+  # Optimization
+  learning_rate: 0.0001
+  weight_decay: 0.00001  # L2 regularization
+  optimizer: 'adam'  # 'adam', 'sgd', 'rmsprop'
+
+  # Training schedule
+  epochs: 100
+  batch_size: 256
+  early_stopping_patience: 999999999  # Stop if no improvement for N epochs
+
+  # Data
+  val_split: 0.2  # Fraction of data for validation
+  shuffle: false
+  use_executed_only: false  # Use only executed transitions (vs all planning transitions)
+
+  # Loss function weights
+  loss_weights:
+    position: 1.0  # Weight for position loss (x, y)
+    velocity: 1.0  # Weight for velocity loss (vx, vy)
+
+  # Checkpointing
+  save_every: 999999999999  # Save checkpoint every N epochs
+  save_dir: 'trained_models'
+
+  # Device
+  device: 'auto'  # 'auto', 'cuda', 'cpu'
+
+# Data augmentation (optional, experimental)
+data_augmentation:
+  enabled: false
+  noise_std: 0.01  # Add Gaussian noise to inputs
+
+# Learning rate scheduling (optional)
+lr_schedule:
+  enabled: false
+  scheduler: 'step'  # 'step', 'exponential', 'cosine'
+  step_size: 30
+  gamma: 0.1
